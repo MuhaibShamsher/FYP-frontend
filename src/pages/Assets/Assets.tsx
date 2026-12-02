@@ -123,27 +123,35 @@ export default function AssetsPage() {
                     className={styles.tableRow}
                     onClick={() => navigate(`/assets/${asset.id}`)}
                   >
-                    <td className={styles.cellIp}>{asset.ip_address}</td>
-                    <td className={styles.cellHostname}>{asset.hostname}</td>
-                    <td className={styles.cellMac}>{asset.mac_address}</td>
+                    <td className={styles.cellIp}>{asset.ip_address ?? 'N/A'}</td>
+                    <td className={styles.cellHostname}>{
+                      asset.hostname && asset.hostname.trim().length > 0 ? asset.hostname : '-'
+                    }</td>
+                    <td className={styles.cellMac}>{
+                      asset.mac_address && asset.mac_address.trim().length > 0 ? asset.mac_address : '-'
+                    }</td>
                     <td className={styles.cellDeviceType}>
-                      {asset.device_type?.toUpperCase()}
+                      {asset.device_type?.toUpperCase() ?? 'N/A'}
                     </td>
-                    <td className={styles.cellOs}>{asset.os_name}</td>
-                    <td className={styles.cellVendor}>{asset.vendor}</td>
+                    <td className={styles.cellOs}>{
+                      asset.os_name && asset.os_name.trim().length > 0 ? asset.os_name : '-'
+                    }</td>
+                    <td className={styles.cellVendor}>{
+                      asset.vendor && asset.vendor.trim().length > 0 ? asset.vendor : '-'
+                    }</td>
                     <td className={styles.cellSeverity}>
                       <span className={getSeverityBadgeClass(asset.severity)}>
                         <span
                           className={getSeverityDotClass(asset.severity)}
                         ></span>
-                        {asset.severity}
+                        {asset.severity ?? 'N/A'}
                       </span>
                     </td>
                     <td className={styles.cellPorts}>
-                      {asset.open_ports_count}
+                      {asset.open_ports_count ?? 'N/A'}
                     </td>
                     <td className={styles.cellPorts}>
-                      {asset.filtered_ports_count}
+                      {asset.filtered_ports_count ?? 'N/A'}
                     </td>
                   </tr>
                 ))}
